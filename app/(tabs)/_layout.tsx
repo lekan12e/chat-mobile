@@ -1,35 +1,59 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+/** @format */
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import TabIcon from "@/components/TabIcon";
+import { Tabs } from "expo-router";
+import React from "react";
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+const Layout = () => {
+	return (
+		<Tabs
+			screenOptions={{
+				headerShown: false,
+				tabBarShowLabel: false,
 
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
-}
+				tabBarStyle: {
+					backgroundColor: "#FFFFFF",
+					height: 70,
+					borderTopWidth: 0.5,
+					borderTopColor: "#E5E5E5",
+					justifyContent: "center",
+					alignItems: "center",
+				},
+
+				tabBarItemStyle: {
+					justifyContent: "center",
+					alignItems: "center",
+					overflow: "hidden",
+					marginTop: 14,
+				},
+			}}>
+			<Tabs.Screen
+				name='chats'
+				options={{
+					tabBarIcon: ({ focused }) => (
+						<TabIcon
+							focused={focused}
+							icon={focused ? "chatbubble" : "chatbubble-outline"}
+							title='Chats'
+						/>
+					),
+				}}
+			/>
+
+			<Tabs.Screen
+				name='settings'
+				options={{
+					tabBarIcon: ({ focused }) => (
+						<TabIcon
+							focused={focused}
+							icon={focused ? "settings" : "settings-outline"}
+							title='Settings'
+						/>
+					),
+				}}
+			/>
+		</Tabs>
+	);
+};
+
+export default Layout;
