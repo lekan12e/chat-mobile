@@ -16,8 +16,8 @@ const ChatBody = ({ conversationId, name, message, time }: ChatProps) => {
 		<TouchableOpacity
 			onPress={() => router.push(`/chat/${conversationId}`)}
 			className='flex-row items-center py-4 border-b border-gray-100'>
-			<View className='w-12 h-12 bg-green-200 rounded-full items-center justify-center mr-3'>
-				<Text className='text-lg font-bold text-green-700'>
+			<View className='w-12 h-12 bg-brand-light rounded-full items-center justify-center mr-3'>
+				<Text className='text-lg font-bold text-brand'>
 					{name.charAt(0)}
 				</Text>
 			</View>

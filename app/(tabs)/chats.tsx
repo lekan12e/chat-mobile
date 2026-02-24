@@ -64,7 +64,7 @@ export default function Chat() {
 			{/* FLOATING NEW CHAT BUTTON */}
 			<TouchableOpacity
 				onPress={() => setModalVisible(true)}
-				className='absolute bottom-8 right-6 bg-[#075E54] w-14 h-14 rounded-full items-center justify-center shadow-lg'>
+				className='absolute bottom-8 right-6 bg-brand w-14 h-14 rounded-full items-center justify-center shadow-lg'>
 				<Ionicons name='chatbubble-ellipses' size={24} color='white' />
 			</TouchableOpacity>
 
@@ -88,7 +88,7 @@ export default function Chat() {
 								<Text className='text-gray-500'>Cancel</Text>
 							</Pressable>
 
-							<Pressable className='bg-[#075E54] px-4 py-2 rounded-lg'>
+							<Pressable className='bg-brand px-4 py-2 rounded-lg'>
 								<Text className='text-white font-semibold'>Continue</Text>
 							</Pressable>
 						</View>

@@ -9,6 +9,8 @@ const index = () => {
 		<View>
 			<Link href='/(tabs)/chats'>Go to Chats</Link>
 			<Link href='/(tabs)/settings'>Go to settings</Link>
+			<Link href='/(auth)/signin'>Go to Sign In</Link>
+			<Link href='/(auth)/signup'>Go to Sign Up</Link>
 		</View>
 	);
 };

@@ -10,6 +10,13 @@ module.exports = {
 	theme: {
 		extend: {
 			colors: {
+				brand: {
+					DEFAULT: "#075E54",
+					light: "#E6F4F1",
+				},
+				neutral: {
+					muted: "#8E8E93",
+				},
 				primary: "#bbf7d0",
 			},
 		},

@@ -22,7 +22,7 @@ const TabIcon = ({ focused, icon, title }: TabIconProps) => {
 			<Text
 				numberOfLines={1}
 				className={`text-[11px] mt-1 ${
-					focused ? "text-[#075E54] font-semibold" : "text-gray-400 font-normal"
+					focused ? "text-brand font-semibold" : "text-gray-400 font-normal"
 				}`}>
 				{title}
 			</Text>

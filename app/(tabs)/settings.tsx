@@ -31,7 +31,7 @@ export default function Settings() {
 						}}
 						className='w-24 h-24 rounded-full'
 					/>
-					<TouchableOpacity className='absolute bottom-0 right-0 bg-[#075E54] w-7 h-7 rounded-full items-center justify-center'>
+					<TouchableOpacity className='absolute bottom-0 right-0 bg-brand w-7 h-7 rounded-full items-center justify-center'>
 						<Ionicons name='pencil' size={14} color='white' />
 					</TouchableOpacity>
 				</View>
@@ -47,8 +47,8 @@ export default function Settings() {
 			<View className='bg-gray-50 rounded-2xl p-5 mb-6'>
 				<TouchableOpacity
 					onPress={() => setPasswordModal(true)}
-					className='bg-[#E6F4F1] py-3 rounded-xl items-center'>
-					<Text className='text-[#075E54] font-semibold'>Change Password</Text>
+					className='bg-brand-light py-3 rounded-xl items-center'>
+					<Text className='text-brand font-semibold'>Change Password</Text>
 				</TouchableOpacity>
 			</View>
 
@@ -93,7 +93,7 @@ export default function Settings() {
 									// TODO: connect to backend
 									setPasswordModal(false);
 								}}
-								className='bg-[#075E54] px-5 py-2 rounded-xl'>
+								className='bg-brand px-5 py-2 rounded-xl'>
 								<Text className='text-white font-semibold'>Update</Text>
 							</Pressable>
 						</View>
