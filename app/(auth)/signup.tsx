@@ -10,6 +10,8 @@ const getApiErrorMessage = (err: unknown, fallback: string) => {
 	return maybeError?.response?.data?.message ?? fallback;
 };
 
+const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
 const Signup = () => {
 	const router = useRouter();
 	const [form, setForm] = React.useState<RegisterRequest>({
@@ -21,10 +23,32 @@ const Signup = () => {
 	const [isSubmitting, setIsSubmitting] = React.useState(false);
 
 	const onRegister = async () => {
+		const normalizedEmail = form.email.trim().toLowerCase();
+		const normalizedUsername = form.username.trim();
+
+		if (!normalizedUsername) {
+			setError("Username is required.");
+			return;
+		}
+
+		if (!isValidEmail(normalizedEmail)) {
+			setError("Enter a valid email address.");
+			return;
+		}
+
+		if (!form.password.trim()) {
+			setError("Password is required.");
+			return;
+		}
+
 		try {
 			setIsSubmitting(true);
 			setError("");
-			const response = await authService.register(form);
+			const response = await authService.register({
+				username: normalizedUsername,
+				email: normalizedEmail,
+				password: form.password,
+			});
 
 			if (response.success === false) {
 				setError(response.message ?? "Registration failed. Please try again.");

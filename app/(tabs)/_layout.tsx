@@ -10,26 +10,23 @@ const Layout = () => {
 			screenOptions={{
 				headerShown: false,
 				tabBarShowLabel: false,
+				sceneStyle: {
+					backgroundColor: "#FFFFFF",
+				},
 
 				tabBarStyle: {
 					backgroundColor: "#FFFFFF",
-					height: 70,
+					height: 68,
+					paddingTop: 6,
+					paddingBottom: 8,
 					borderTopWidth: 0.5,
 					borderTopColor: "#E5E5E5",
-					justifyContent: "center",
-					alignItems: "center",
-				},
-
-				tabBarItemStyle: {
-					justifyContent: "center",
-					alignItems: "center",
-					overflow: "hidden",
-					marginTop: 14,
 				},
 			}}>
 			<Tabs.Screen
 				name='chats'
 				options={{
+					href: "/(tabs)/chats",
 					tabBarIcon: ({ focused }) => (
 						<TabIcon
 							focused={focused}
@@ -43,6 +40,7 @@ const Layout = () => {
 			<Tabs.Screen
 				name='settings'
 				options={{
+					href: "/(tabs)/settings",
 					tabBarIcon: ({ focused }) => (
 						<TabIcon
 							focused={focused}

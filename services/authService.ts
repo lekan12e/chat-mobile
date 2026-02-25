@@ -47,10 +47,26 @@ export interface UpdatePasswordResponse {
 	[key: string]: unknown;
 }
 
+export interface UpdateUserDataRequest {
+	username?: string;
+}
+
+export interface UpdateUserDataResponse {
+	success?: boolean;
+	message?: string;
+	user?: AuthUser;
+	data?: {
+		user?: AuthUser;
+		[key: string]: unknown;
+	};
+	[key: string]: unknown;
+}
+
 const AUTH_ENDPOINTS = {
 	register: "/register",
 	login: "/login",
 	updatePassword: "/updatePassword",
+	updateUserData: "/user/updateData",
 };
 
 const authService = {
@@ -73,8 +89,18 @@ const authService = {
 	async updatePassword(
 		payload: UpdatePasswordRequest,
 	): Promise<UpdatePasswordResponse> {
-		const response = await baseService.patch<UpdatePasswordResponse>(
+		const response = await baseService.post<UpdatePasswordResponse>(
 			AUTH_ENDPOINTS.updatePassword,
+			payload,
+		);
+		return response.data;
+	},
+
+	async updateUserData(
+		payload: UpdateUserDataRequest,
+	): Promise<UpdateUserDataResponse> {
+		const response = await baseService.post<UpdateUserDataResponse>(
+			AUTH_ENDPOINTS.updateUserData,
 			payload,
 		);
 		return response.data;

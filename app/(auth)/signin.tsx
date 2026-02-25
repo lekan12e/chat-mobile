@@ -1,8 +1,10 @@
 /** @format */
 
+import AuthLoadingScreen from "@/components/AuthLoadingScreen";
+import { useAuth } from "@/context/AuthContext";
 import authService, { type LoginRequest } from "@/services/authService";
-import { Link, useRouter } from "expo-router";
-import * as SecureStore from "expo-secure-store";
+import { Ionicons } from "@expo/vector-icons";
+import { Link } from "expo-router";
 import React from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
@@ -11,26 +13,70 @@ const getApiErrorMessage = (err: unknown, fallback: string) => {
 	return maybeError?.response?.data?.message ?? fallback;
 };
 
+const isValidEmail = (email: string) =>
+	/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+const getAuthUserId = (response: {
+	user?: { _id?: string; id?: string };
+	data?: { user?: { _id?: string; id?: string } };
+}) => {
+	return (
+		response.user?._id ??
+		response.user?.id ??
+		response.data?.user?._id ??
+		response.data?.user?.id ??
+		null
+	);
+};
+
 const Signin = () => {
-	const router = useRouter();
+	const { signIn } = useAuth();
 	const [form, setForm] = React.useState<LoginRequest>({
 		email: "",
 		password: "",
 	});
 	const [error, setError] = React.useState("");
 	const [isSubmitting, setIsSubmitting] = React.useState(false);
+	const [showSuccessToast, setShowSuccessToast] = React.useState(false);
+	const authTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	React.useEffect(() => {
+		return () => {
+			if (authTimerRef.current) {
+				clearTimeout(authTimerRef.current);
+			}
+		};
+	}, []);
 
 	const onLogin = async () => {
+		const normalizedEmail = form.email.trim().toLowerCase();
+
+		if (!isValidEmail(normalizedEmail)) {
+			setError("Enter a valid email address.");
+			return;
+		}
+
+		if (!form.password.trim()) {
+			setError("Password is required.");
+			return;
+		}
+
 		try {
 			setIsSubmitting(true);
 			setError("");
 
-			const response = await authService.login(form);
+			const response = await authService.login({
+				email: normalizedEmail,
+				password: form.password,
+			});
 			const token = response.token ?? response.data?.token;
+			const authUserId = getAuthUserId(response);
 
 			if (token) {
-				await SecureStore.setItemAsync("token", token);
-				router.replace("/(tabs)/chats");
+				setShowSuccessToast(true);
+				authTimerRef.current = setTimeout(() => {
+					void signIn(token, authUserId);
+				}, 900);
 				return;
 			}
 
@@ -42,8 +88,21 @@ const Signin = () => {
 		}
 	};
 
+	if (isSubmitting) {
+		return <AuthLoadingScreen message='Signing you in...' />;
+	}
+
 	return (
 		<View className='flex-1 bg-white px-5 pt-16'>
+			{showSuccessToast ?
+				<View className='absolute top-12 left-5 right-5 bg-brand rounded-2xl px-4 py-3 flex-row items-center z-10 shadow-lg'>
+					<Ionicons name='checkmark-circle' size={18} color='white' />
+					<Text className='text-white font-semibold ml-2'>
+						Login successful. Redirecting...
+					</Text>
+				</View>
+			:	null}
+
 			<Text className='text-3xl font-bold text-black'>Welcome Back</Text>
 			<Text className='text-gray-500 mt-2 mb-8'>
 				Sign in to continue chatting.
@@ -70,12 +129,14 @@ const Signin = () => {
 				/>
 			</View>
 
-			{error ? <Text className='text-red-500 mt-3'>{error}</Text> : null}
+			{error ?
+				<Text className='text-red-500 mt-3'>{error}</Text>
+			:	null}
 
 			<Pressable
 				onPress={onLogin}
-				disabled={isSubmitting}
-				className='bg-brand py-4 rounded-xl items-center mt-6'>
+				disabled={isSubmitting || showSuccessToast}
+				className='bg-brand py-4 rounded-xl items-center mt-6 disabled:opacity-70'>
 				<Text className='text-white font-semibold'>
 					{isSubmitting ? "Signing In..." : "Sign In"}
 				</Text>
