@@ -30,6 +30,7 @@ interface ChatItemViewModel {
 	id: string;
 	chatUserId: string;
 	name: string;
+	email?: string;
 	lastSeen?: string;
 	message: string;
 	time: string;
@@ -152,6 +153,7 @@ export default function Chat() {
 						id: chat.doc._id,
 						chatUserId: chat.chatInfo._id,
 						name: chat.chatInfo.username ?? "Unknown user",
+						email: chat.chatInfo.email,
 						lastSeen: chat.chatInfo.last_seen,
 						message: chat.doc.recent_message?.message ?? "No messages yet",
 						time: formatRelativeTime(fallbackTime),
@@ -186,14 +188,18 @@ export default function Chat() {
 	);
 
 	const filteredChats = useMemo(() => {
-		const query = search.trim().toLowerCase();
+		const query = search.trim().toLowerCase().replace(/\s+/g, " ");
 		if (!query) return chats;
 
+		const tokens = query.split(" ").filter(Boolean);
+
 		return chats.filter((chat) => {
-			return (
-				chat.name.toLowerCase().includes(query) ||
-				chat.message.toLowerCase().includes(query)
-			);
+			const name = chat.name.toLowerCase().replace(/\s+/g, " ");
+			const email = (chat.email ?? "").toLowerCase().replace(/\s+/g, " ");
+			const message = chat.message.toLowerCase().replace(/\s+/g, " ");
+			const searchable = `${name} ${email} ${message}`;
+
+			return tokens.every((token) => searchable.includes(token));
 		});
 	}, [chats, search]);
 
